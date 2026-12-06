@@ -43,9 +43,9 @@ const demos = [
     video: `${BASE}/web-console-demo-cost.mp4`,
   },
   {
-    id: 'rollback',
-    label: 'GitOps & Rollback',
-    headline: 'Verify GitOps sync & safe PR-driven rollbacks',
+    id: 'fleet',
+    label: 'Fleet Audits & Rollback',
+    headline: 'Verify GitOps sync & PR-driven rollbacks',
     summary:
       'Pinpoints OutOfSync Argo CD apps and broken Git paths with live kubectl evidence, keeping every remediation inside peer-reviewed GitOps PRs.',
     video: `${BASE}/web-console-demo-rollback.mp4`,
@@ -110,23 +110,43 @@ const demos = [
     const tabs = root.querySelectorAll<HTMLButtonElement>('[data-demo-target]');
     const panels = root.querySelectorAll<HTMLElement>('[data-demo-panel]');
 
+    const activate = (target: string, updateHash = false) => {
+      let matched = false;
+      tabs.forEach((t) => {
+        const active = t.dataset.demoTarget === target;
+        if (active) matched = true;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if (!matched) return;
+      panels.forEach((p) => {
+        const active = p.dataset.demoPanel === target;
+        p.classList.toggle('is-active', active);
+        p.hidden = !active;
+        const video = p.querySelector('video');
+        if (video && !active) video.pause();
+      });
+      if (updateHash && history.replaceState) {
+        history.replaceState(null, '', `#demo-${target}`);
+      }
+    };
+
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
-        const target = tab.dataset.demoTarget;
-        tabs.forEach((t) => {
-          const active = t.dataset.demoTarget === target;
-          t.classList.toggle('is-active', active);
-          t.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        panels.forEach((p) => {
-          const active = p.dataset.demoPanel === target;
-          p.classList.toggle('is-active', active);
-          p.hidden = !active;
-          const video = p.querySelector('video');
-          if (video && !active) video.pause();
-        });
+        if (tab.dataset.demoTarget) activate(tab.dataset.demoTarget, true);
       });
     });
+
+    const syncFromHash = () => {
+      const m = window.location.hash.match(/^#demo-([a-z0-9-]+)$/);
+      if (m) {
+        activate(m[1], false);
+        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
   });
 </script>
 
@@ -137,7 +157,7 @@ const demos = [
     background: var(--ka-surface);
     box-shadow: var(--ka-shadow-sm);
     overflow: hidden;
-    margin: 1.5rem 0 2.5rem;
+    margin: 1.5rem 0 2.25rem;
   }
 
   .ka-demos-tabs {
@@ -212,13 +232,17 @@ const demos = [
     border-radius: 10px;
     overflow: hidden;
     border: 1px solid var(--sl-color-hairline);
-    background: #0f172a;
+    background: var(--ka-surface-alt);
+    display: flex;
+    justify-content: center;
   }
 
   .ka-demos-frame video {
     display: block;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     height: auto;
     max-height: 540px;
+    border-radius: 6px;
   }
 </style>

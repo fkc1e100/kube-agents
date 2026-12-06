@@ -3,7 +3,7 @@ title: Trust, security, and autonomy
 description: Read-only cluster boundaries, hands-on failure tests across 13 GKE domains, two-layer memory with a pre-push check, and the graduated autonomy model.
 ---
 
-Trusting an operations agent with a production fleet requires enforced boundaries, repeatable testing, and human approval. `kube-agents` is designed around four layers: enforced isolation defaults, release-gating tests, curated memory, and graduated autonomy.
+Trusting an operations agent with a production fleet requires enforced boundaries, repeatable testing, and human approval. kube-agents is designed around four layers: enforced isolation defaults, release-gating tests, curated memory, and graduated autonomy.
 
 ## 1. Read-only by default, human-in-the-loop GitOps
 
@@ -16,7 +16,7 @@ For the exact enforcement boundary on Kubernetes RBAC, GCP IAM (including `--per
 
 ## 2. Tested against real GKE failure scenarios on every release
 
-Rather than relying on static prompts, `kube-agents` is tested against real GKE failure scenarios planted in test clusters using [`devops-bench`](https://github.com/gke-labs/kube-agents/tree/main/bench), an open-source Kubernetes benchmark.
+Rather than relying on static prompts, kube-agents is tested against real GKE failure scenarios planted in test clusters using [`devops-bench`](https://github.com/gke-labs/kube-agents/tree/main/bench), an open-source Kubernetes benchmark.
 
 - **All 13 operational domains gate every code change.** Blocking presubmit tests cover reliability, debugging, incident triage, remediation, upgrades, security, capacity, cost, fleet audits, consistency, observability, source control, and chat routing (`docs/designs/domains.yaml`).
 - **Cluster mutations fail the test.** Evaluation cases assert that the agent diagnoses and proposes fixes without mutating cluster state directly.
@@ -28,18 +28,18 @@ Rather than relying on static prompts, `kube-agents` is tested against real GKE 
 The ladder below describes an **exploratory open-source design direction** and carries no delivery commitment or timeline; roadmap levels are subject to change without notice. Current releases operate at **New hire** (read-only audits and explanations) and **Junior** (GitOps pull requests reviewed and merged by your team).
 :::
 
-`kube-agents` starts read-only and takes on more responsibility only as your team opts in per workflow. You choose the level for each workflow and can lower it at any time.
+kube-agents starts read-only and takes on more responsibility only as your team opts in per workflow. You choose the level for each workflow and can lower it at any time.
 
-| Level | Status | What `kube-agents` does | What your team still does |
+| Level | Status | What kube-agents does | What your team still does |
 | :--- | :--- | :--- | :--- |
 | **New hire** | **Available now** | Watches clusters, runs 25+ upgrade rules and fleet audits, and explains root causes in chat. Changes nothing. | Writes and merges all changes. |
 | **Junior** | **Available now** | Drafts manifest and Terraform fixes as GitOps pull requests with reproducible evidence, and checks results after merge. | Reviews and merges every pull request. |
 | **Senior** | **Exploratory roadmap** | Tests fixes in a staging space you designate, then monitors the production rollout with a revert ready. | Approves one merge with staging test results in hand. |
 | **Expert** | **Exploratory roadmap (admin-granted)** | Hands admin-pre-approved fix classes to your CI/CD with automated rollback checks. Revocable at any time. | Sets policy bounds and audits outcomes. |
 
-## 4. How `kube-agents` remembers
+## 4. How kube-agents remembers
 
-Operations knowledge usually disappears into old tickets and chat threads. `kube-agents` uses a **two-layer memory architecture** (opt-in via `--memory=file` or `--memory=hindsight`):
+Operations knowledge usually disappears into old tickets and chat threads. kube-agents uses a **two-layer memory architecture** (opt-in via `--memory=file` or `--memory=hindsight`):
 
 - **Layer 1 — Personal chat memory.** Remembers each engineer's formatting preferences and local context in direct messages, isolated per verified user identity.
 - **Layer 2 — Curate-as-Code decisions and lessons.** Stores architectural decisions (`knowledge/decision/DEC-*.md`) and operational lessons (`knowledge/lesson/LES-*.md`) in your GitOps repository via human-reviewed pull requests. Tracks post-merge soak outcomes and closed/rejected PRs so the agent can avoid repeating rejected proposals.

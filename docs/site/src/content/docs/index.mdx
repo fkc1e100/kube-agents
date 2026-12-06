@@ -25,7 +25,6 @@ hero:
       variant: minimal
 ---
 
-import { Aside, CardGrid, LinkCard } from "@astrojs/starlight/components";
 import ChatDemo from "../../components/ChatDemo.astro";
 import WebConsoleDemos from "../../components/WebConsoleDemos.astro";
 
@@ -36,7 +35,7 @@ import WebConsoleDemos from "../../components/WebConsoleDemos.astro";
     <span class="ka-eyebrow">What platform owners are measured on</span>
     <h2>Three goals, in priority order</h2>
     <p>
-      <code>kube-agents</code> runs continuously inside your GKE environment to give your
+      kube-agents runs continuously inside your GKE environment to give your
       platform team more reach on each goal while keeping your engineers in control.
     </p>
   </div>
@@ -74,6 +73,12 @@ import WebConsoleDemos from "../../components/WebConsoleDemos.astro";
 </section>
 
 <section class="ka-section" id="see-it-in-action">
+  <span id="demo-reliability" aria-hidden="true"></span>
+  <span id="demo-capacity" aria-hidden="true"></span>
+  <span id="demo-security" aria-hidden="true"></span>
+  <span id="demo-upgrades" aria-hidden="true"></span>
+  <span id="demo-cost" aria-hidden="true"></span>
+  <span id="demo-fleet" aria-hidden="true"></span>
   <div class="ka-section-header not-content">
     <span class="ka-eyebrow">Live Web Console demos</span>
     <h2>See it work across six GKE domains</h2>
@@ -91,7 +96,7 @@ import WebConsoleDemos from "../../components/WebConsoleDemos.astro";
     <span class="ka-eyebrow">Architecture overview</span>
     <h2>Read-only in your clusters. Every change a pull request.</h2>
     <p>
-      <code>kube-agents</code> never mutates a cluster directly. Six steps from alert or
+      kube-agents never mutates a cluster directly. Six steps from alert or
       question to a merged GitOps change.
     </p>
   </div>
@@ -202,69 +207,112 @@ import WebConsoleDemos from "../../components/WebConsoleDemos.astro";
   </div>
 </section>
 
-## Explore the documentation
+<section class="ka-section not-content" id="explore-the-documentation">
+  <div class="ka-section-header">
+    <span class="ka-eyebrow">Documentation</span>
+    <h2>Explore the documentation</h2>
+    <p>
+      Start with the overview pages to understand how kube-agents fits your fleet, then jump into quick-start deployment or the skill catalog.
+    </p>
+  </div>
+  <div class="ka-doc-grid">
+    <a class="ka-doc-card" href="/kube-agents/overview/what-is-kube-agents/">
+      <div>
+        <h3>Why kube-agents</h3>
+        <p>
+          Platform goals, why home-built SRE agents stall, and urgent care vs. preventive fleet care alongside IDE coding agents.
+        </p>
+      </div>
+      <span class="ka-doc-link">Read overview →</span>
+    </a>
+    <a class="ka-doc-card" href="/kube-agents/overview/models-and-cost/">
+      <div>
+        <h3>Models, cost, and BYOT</h3>
+        <p>
+          Supported model providers, Vertex AI Workload Identity, automatic prompt caching, and optional spend caps.
+        </p>
+      </div>
+      <span class="ka-doc-link">Compare providers →</span>
+    </a>
+    <a class="ka-doc-card" href="/kube-agents/overview/trust-and-autonomy/">
+      <div>
+        <h3>Trust, security, and autonomy</h3>
+        <p>
+          Read-only RBAC boundaries, 13-domain devops-bench exams, two-layer memory, and the graduated autonomy model.
+        </p>
+      </div>
+      <span class="ka-doc-link">Review boundaries →</span>
+    </a>
+    <a class="ka-doc-card" href="/kube-agents/overview/day-in-the-life/">
+      <div>
+        <h3>A day with kube-agents</h3>
+        <p>
+          From hour-one fleet scan to day-one audits, team memory, and pull requests across real operational scenarios.
+        </p>
+      </div>
+      <span class="ka-doc-link">Follow the scenarios →</span>
+    </a>
+    <a class="ka-doc-card" href="/kube-agents/overview/architecture/">
+      <div>
+        <h3>Architecture</h3>
+        <p>
+          Component map, request flows, pod topology, and GKE deployment footprint.
+        </p>
+      </div>
+      <span class="ka-doc-link">See the diagram →</span>
+    </a>
+    <a class="ka-doc-card" href="/kube-agents/skills/">
+      <div>
+        <h3>Skill catalog</h3>
+        <p>
+          70+ GKE skills across reliability, security, upgrades, capacity, cost, and fleet audits, linked directly to source.
+        </p>
+      </div>
+      <span class="ka-doc-link">Browse skills →</span>
+    </a>
+  </div>
+  <div class="ka-control-bar">
+    <strong>GKE-first today:</strong> shipping skills, install workflows, and MCP integrations target GKE. The operator, inference gateway, and ChatOps architecture can extend to other Kubernetes distributions as skills and toolsets are added.
+  </div>
+</section>
 
-<CardGrid>
-  <LinkCard
-    title="Why kube-agents"
-    description="Platform goals, why home-built SRE agents stall, and Urgent Care vs. Preventive Fleet Care alongside IDE coding agents."
-    href="/kube-agents/overview/what-is-kube-agents/"
-  />
-  <LinkCard
-    title="Models, cost, and BYOT"
-    description="Supported model providers, Vertex AI Workload Identity, automatic prompt caching, and optional spend caps."
-    href="/kube-agents/overview/models-and-cost/"
-  />
-  <LinkCard
-    title="Trust, security, and autonomy"
-    description="Read-only RBAC boundaries, 13-domain devops-bench exams, two-layer memory, and the earned autonomy ladder."
-    href="/kube-agents/overview/trust-and-autonomy/"
-  />
-  <LinkCard
-    title="A day with kube-agents"
-    description="From hour-one fleet scan to day-one audits, team memory, and pull requests across real operational scenarios."
-    href="/kube-agents/overview/day-in-the-life/"
-  />
-  <LinkCard
-    title="Architecture"
-    description="Component map, request flows, pod topology, and GKE deployment footprint."
-    href="/kube-agents/overview/architecture/"
-  />
-  <LinkCard
-    title="Skill catalog"
-    description="70+ GKE skills across reliability, security, upgrades, capacity, cost, and fleet audits, linked directly to source."
-    href="/kube-agents/skills/"
-  />
-</CardGrid>
-
-<Aside type="note">
-  Today's shipping skills, install path, and MCP integrations target GKE. The
-  operator, inference gateway, and ChatOps architecture can extend to other
-  Kubernetes distributions as skills and toolsets are added.
-</Aside>
-
-## Install
-
-Install from an unpacked official release archive (recommended) onto an existing GKE Standard or Autopilot cluster, or let the installer provision a cluster for you:
+<section class="ka-section" id="install">
+  <div class="ka-section-header not-content">
+    <span class="ka-eyebrow">Get started</span>
+    <h2>Install on GKE</h2>
+    <p>
+      Run the latest published release installer directly in Google Cloud Shell or your terminal. Co-exists in its own namespace on an existing GKE cluster, or provisions a new cluster for you.
+    </p>
+  </div>
+  <div class="ka-install-box">
+    <p class="ka-install-label not-content">Latest official GA release (auto-stamped)</p>
 
 ```bash
-curl -fsSL https://github.com/gke-labs/kube-agents/releases/download/<RELEASE_VERSION>/kube-agents-<RELEASE_VERSION>.tar.gz | tar -xz
-cd kube-agents-<RELEASE_VERSION>
-./install.sh
+curl -fsSL https://gke-labs.github.io/kube-agents/install.sh | bash
 ```
 
-_Substitute `<RELEASE_VERSION>` with the latest tag from [GitHub Releases](https://github.com/gke-labs/kube-agents/releases) (for example, `0.39.0`)._
-
-Or run the one-liner directly in Google Cloud Shell or your terminal:
+    <p class="ka-install-sub not-content">
+      Prefer to inspect or pin a specific tag from <a href="https://github.com/gke-labs/kube-agents/releases">GitHub Releases</a>? Download and run the self-contained release archive:
+    </p>
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gke-labs/kube-agents/<RELEASE_VERSION>/install.sh | bash
+VER="<RELEASE_VERSION>" # e.g. latest tag on GitHub Releases
+BASE="https://github.com/gke-labs/kube-agents/releases/download"
+curl -fsSL "${BASE}/${VER}/kube-agents-${VER}.tar.gz" | tar -xz
+cd "kube-agents-${VER}" && ./install.sh
 ```
 
-See [Quick start (GKE)](/kube-agents/install/quickstart-gke/) for prerequisites, existing-cluster options, and non-interactive flags.
+    <p class="ka-install-foot not-content">
+      See <a href="/kube-agents/install/quickstart-gke/">Quick start (GKE)</a> for prerequisites, existing-cluster options, and non-interactive flags.
+    </p>
+  </div>
+</section>
 
-## Disclaimer
-
-This is not an officially supported Google product. This project is not eligible for the Google Open Source Software Vulnerability Rewards Program.
-
-Google, Google Cloud, Google Kubernetes Engine, Vertex AI, and Gemini are trademarks of Google LLC. All other company and product names are trademarks of the companies with which they are associated.
+<section class="ka-disclaimer not-content" id="disclaimer">
+  <p>
+    This is not an officially supported Google product. This project is not eligible for the Google Open Source Software Vulnerability Rewards Program.
+  </p>
+  <p>
+    Google, Google Cloud, Google Kubernetes Engine, Vertex AI, and Gemini are trademarks of Google LLC. All other company and product names are trademarks of the companies with which they are associated.
+  </p>
+</section>

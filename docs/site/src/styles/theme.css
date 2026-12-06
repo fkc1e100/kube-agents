@@ -128,12 +128,11 @@ header.header {
   border-bottom: 1px solid var(--sl-color-hairline);
 }
 
-/* Inline code */
+/* Inline code: clean soft surface tint without heavy box borders */
 .sl-markdown-content :not(pre) > code {
   border-radius: 5px;
-  padding: 0.12rem 0.38rem;
+  padding: 0.1rem 0.36rem;
   font-size: 0.875em;
-  border: 1px solid var(--sl-color-hairline-light);
 }
 
 /* Markdown tables: wrap prose cells cleanly while keeping inline <code> unbroken.
@@ -168,14 +167,87 @@ header.header {
   white-space: nowrap;
 }
 
-/* Mermaid diagram container */
+/* Mermaid diagram container & expand button */
 .mermaid-rendered {
+  position: relative;
   background: var(--ka-surface-alt);
   border: 1px solid var(--sl-color-hairline);
   border-radius: 12px;
-  padding: 1.25rem;
+  padding: 1.25rem 1.25rem 2.75rem;
   margin: 1.5rem 0;
   overflow-x: auto;
+}
+
+.mermaid-expand {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--sl-color-hairline-shade);
+  background: var(--ka-surface);
+  color: var(--sl-color-gray-2);
+  cursor: pointer;
+  box-shadow: var(--ka-shadow-sm);
+}
+
+.mermaid-expand:hover {
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-accent);
+  background: var(--ka-accent-soft);
+}
+
+.mermaid-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.mermaid-modal[hidden] {
+  display: none;
+}
+
+.mermaid-modal-surface {
+  background: var(--ka-surface);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 14px;
+  width: min(94vw, 1320px);
+  height: min(88vh, 860px);
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--ka-shadow-md);
+}
+
+.mermaid-modal-close {
+  align-self: flex-end;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--sl-color-hairline-shade);
+  background: var(--ka-surface-alt);
+  color: var(--sl-color-white);
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 0.75rem;
+}
+
+.mermaid-modal-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Widen splash homepage container for 3-col cards and video demos,
@@ -496,4 +568,138 @@ html[data-has-hero]:not([data-has-sidebar]) {
   font-size: 0.86rem;
   color: var(--sl-color-gray-3);
   line-height: 1.5;
+}
+
+/* Unified documentation grid on splash homepage */
+.ka-doc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 56rem) {
+  .ka-doc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 36rem) {
+  .ka-doc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ka-doc-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  background: var(--ka-surface);
+  box-shadow: var(--ka-shadow-sm);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ka-doc-card:hover {
+  border-color: var(--sl-color-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--ka-shadow-md);
+}
+
+.ka-doc-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--sl-color-white);
+}
+
+.ka-doc-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--sl-color-gray-2);
+}
+
+.ka-doc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sl-color-accent);
+}
+
+/* Install panel on splash homepage */
+.ka-install-box {
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 14px;
+  padding: 1.5rem 1.6rem;
+  background: var(--ka-surface);
+  box-shadow: var(--ka-shadow-sm);
+}
+
+.ka-install-box > :first-child {
+  margin-top: 0;
+}
+
+.ka-install-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sl-color-white);
+  margin: 0 0 0.5rem;
+}
+
+.ka-install-sub {
+  font-size: 0.9rem;
+  color: var(--sl-color-gray-2);
+  margin: 1.15rem 0 0.5rem;
+}
+
+.ka-install-foot {
+  font-size: 0.9rem;
+  color: var(--sl-color-gray-2);
+  margin: 1rem 0 0;
+}
+
+/* Understated legal disclaimer footer on splash homepage */
+.ka-disclaimer {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sl-color-hairline);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--sl-color-gray-3);
+}
+
+.ka-disclaimer p {
+  margin: 0 0 0.5rem;
+}
+
+.ka-disclaimer p:last-child {
+  margin-bottom: 0;
+}
+
+/* Styled collapsible detail block (e.g. full wiring diagram) */
+details.ka-details {
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 10px;
+  background: var(--ka-surface-alt);
+  padding: 0.75rem 1rem;
+}
+
+details.ka-details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--sl-color-white);
+  user-select: none;
+}
+
+details.ka-details[open] > summary {
+  margin-bottom: 0.85rem;
 }

@@ -3,7 +3,7 @@ title: Models, cost, and BYOT
 description: Apache 2.0 open source ($0 license), GKE Standard or Autopilot co-existence, Bring Your Own Tokens (BYOT) providers, and built-in cost controls.
 ---
 
-`kube-agents` is Apache 2.0 open-source software with no license fee, seat charge, or token markup. You pay only your standard GKE compute costs and the model tokens you consume on your own provider account.
+kube-agents is Apache 2.0 open-source software with no license fee, seat charge, or token markup. You pay only your standard GKE compute costs and the model tokens you consume on your own provider account.
 
 ## Zero license fee, co-exists on any GKE cluster
 
@@ -26,12 +26,12 @@ description: Apache 2.0 open source ($0 license), GKE Standard or Autopilot co-e
 When using a Gemini API key, attach the owning Google Cloud project to a billing account and review the [Gemini API Additional Terms of Service](https://ai.google.dev/gemini-api/terms) for paid versus unpaid tier terms.
 :::
 
-## How `kube-agents` manages token efficiency
+## How kube-agents manages token efficiency
 
 Actual token consumption depends on your fleet size, model choice, prompt length, and audit frequency. Three built-in mechanisms help keep multi-turn investigations predictable:
 
-- **Automatic prompt caching.** Multi-turn tool loops re-send system instructions and prior cluster observations across turns. Where the selected model provider supports prompt caching, `kube-agents` enables cache breakpoints automatically to reduce repeat input token charges.
-- **Adaptive reasoning defaults.** `kube-agents` uses default reasoning settings tuned for operational tool-calling without requiring manual thinking-budget configuration.
+- **Automatic prompt caching.** Multi-turn tool loops re-send system instructions and prior cluster observations across turns. Where the selected model provider supports prompt caching, kube-agents enables cache breakpoints automatically to reduce repeat input token charges.
+- **Adaptive reasoning defaults.** kube-agents uses default reasoning settings tuned for operational tool-calling without requiring manual thinking-budget configuration.
 - **Spend caps and per-cluster telemetry.** Platform admins can enforce monthly budget ceilings on the inference gateway (`litellm.budget`) and monitor per-cluster usage via exported spend counters (`spendMicrosUSDTotal`).
 
 For current model rates, consult your provider's published pricing page (for example, [Vertex AI Generative AI pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing)).

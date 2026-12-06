@@ -217,12 +217,12 @@ async function renderMermaidBlocks() {
     const expandBtn = document.createElement('button');
     expandBtn.type = 'button';
     expandBtn.className = 'mermaid-expand';
-    expandBtn.setAttribute('aria-label', 'Enlarge diagram');
-    expandBtn.title = 'Enlarge diagram';
+    expandBtn.setAttribute('aria-label', 'Expand diagram');
+    expandBtn.title = 'Expand diagram';
     expandBtn.innerHTML =
-      '<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="currentColor">' +
+      '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="currentColor">' +
       '<path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/>' +
-      '</svg>';
+      '</svg><span>Expand diagram</span>';
 
     const details = document.createElement('details');
     details.className = 'mermaid-source';

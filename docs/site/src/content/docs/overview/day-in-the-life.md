@@ -5,7 +5,7 @@ description: How teams adopt kube-agents from hour one to ongoing delegation, pl
 
 ## From install to part of the team
 
-At first `kube-agents` talks to you; over time your team talks back and hands it work, the way you onboard a new teammate.
+At first kube-agents talks to you; over time your team talks back and hands it work, the way you onboard a new teammate.
 
 | Stage | What happens |
 | :--- | :--- |
@@ -41,7 +41,7 @@ On a new install, this audit runs once right after the initial fleet scan withou
 
 A config change rolls out to the `checkout` Deployment in namespace `shop` on cluster `prod-east`, and the new pods start crashing. The event watcher forwards persistent `BackOff` warnings once a pod fails three times over two minutes; transient blips are ignored.
 
-`kube-agents` posts a short alert in chat and files a card for the `prod-east` Cluster Agent. The Cluster Agent verifies its `kubeconfig` targets `prod-east` and runs read-only diagnostics (`describe`, logs, events).
+kube-agents posts a short alert in chat and files a card for the `prod-east` Cluster Agent. The Cluster Agent verifies its `kubeconfig` targets `prod-east` and runs read-only diagnostics (`describe`, logs, events).
 
 It returns a structured report with three sections — "What's wrong", "Why", and "What to do" — showing, for example, `OOMKilled` against the manifest's memory limit. When multiple fixes exist, it presents lettered options with one recommended, and asks the engineer to reply `apply` (or `apply Option A`).
 
