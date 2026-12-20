@@ -519,6 +519,12 @@ variable "litellm_env_secret_name" {
   }
 }
 
+variable "prefer_vertex_workload_identity" {
+  description = "Opt-in toggle to evaluate defaulting GKE installs to keyless Vertex AI Workload Identity while keeping model_provider = \"gemini\" (API key) as the fallback default (#10689)."
+  type        = bool
+  default     = false
+}
+
 variable "vertex_project_id" {
   description = "Project serving the Vertex AI models when model_provider = \"vertex_ai\". Empty uses project_id. The gateway's service account is granted roles/aiplatform.user here, which works cross-project, unless vertex_manage_serving_project is false."
   type        = string

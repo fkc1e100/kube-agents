@@ -1,0 +1,13 @@
+# Additive GKE ComputeClass fallback manifest (`cloud.google.com/v1`) for
+# scheduling resilience across machine families. Verified byte-for-byte via
+# `add-manifest` (`fix.py`).
+kind: computeclass-fallback
+name: ComputeClass fallback fixes
+title: ComputeClass fallbacks
+dial_environment: dev
+owner: platform
+verify: add-manifest
+applied: object_present
+applied_resource: computeclasses.cloud.google.com
+applied_noun: compute class
+health: none

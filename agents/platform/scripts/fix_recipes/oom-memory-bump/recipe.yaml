@@ -1,0 +1,14 @@
+# Bounded memory-limit bump for OOMKilled Deployments. Verified by
+# `automerge_edit` (`verify: edit-manifest`): strictly increases
+# `containers[0].resources.limits.memory` with `old < new <= 2 * old` and a
+# 16 Gi hard ceiling.
+kind: oom-memory-bump
+name: OOM memory right-sizing fixes
+title: OOM memory bumps
+dial_environment: dev
+owner: platform
+verify: edit-manifest
+edit_api_version: apps/v1
+edit_kind: Deployment
+edit_paths: spec.template.spec.containers.0.resources.limits.memory
+health: restart_flat

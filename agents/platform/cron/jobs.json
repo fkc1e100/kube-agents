@@ -422,6 +422,22 @@
       "enabled": false,
       "opt_in": true,
       "deliver": "chat"
+    },
+    {
+      "id": "vulnerability-audit",
+      "name": "GKE Security Posture Vulnerability Scan",
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7 * * *",
+        "display": "0 7 * * *"
+      },
+      "prompt": "",
+      "skills": [],
+      "no_agent": true,
+      "script": "vulnerability_audit.py",
+      "risk": "low",
+      "enabled": true,
+      "deliver": "chat"
     }
   ]
 }

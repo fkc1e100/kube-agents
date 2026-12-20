@@ -52,7 +52,12 @@ logger = logging.getLogger("post_merge_check")
 OUTCOMES = (VERIFIED_FIXED, VERIFIED_HEALTHY, STILL_BROKEN, APPLIED_NOT_RECHECKED, NOT_APPLIED)
 #: How long after the merge the GitOps tool has to apply it, per kind of fix
 #: (design gke-labs/kube-agents#5054, "Settings per fix").
-APPLY_DEADLINE = {"no-pdb": timedelta(minutes=60)}
+APPLY_DEADLINE = {
+    "no-pdb": timedelta(minutes=60),
+    "cve-image-bump": timedelta(minutes=60),
+    "oom-memory-bump": timedelta(minutes=60),
+    "computeclass-fallback": timedelta(minutes=60),
+}
 #: How long one cron run may keep starting work, so it ends inside its five-minute schedule
 #: instead of holding the cron lock over the next ticks (a cluster hop can take 45 s).
 RUN_BUDGET = timedelta(minutes=4)

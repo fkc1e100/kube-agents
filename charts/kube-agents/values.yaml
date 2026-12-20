@@ -479,6 +479,9 @@ litellm:
   # accepted when modelDefaultName names the model; its credentials arrive
   # through envFromSecret too.
   modelProvider: gemini
+  # Opt-in toggle for evaluating keyless Vertex AI Workload Identity as the
+  # GKE default while retaining the Gemini API key fallback (#10689).
+  preferVertexWorkloadIdentity: false
   # A Secret in the release namespace mounted whole into the gateway container
   # as environment variables (envFrom, optional: a missing Secret does not stop
   # the pod). Create it yourself; the chart only names it. It carries whatever

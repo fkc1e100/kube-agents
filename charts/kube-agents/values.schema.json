@@ -430,6 +430,9 @@
         "modelProvider": {
           "type": "string"
         },
+        "preferVertexWorkloadIdentity": {
+          "type": "boolean"
+        },
         "modelDefaultName": {
           "type": "string"
         },

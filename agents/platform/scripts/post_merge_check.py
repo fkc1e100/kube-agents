@@ -425,7 +425,12 @@ def notice_merges(
 
 #: The health window after the GitOps tool applies the merge, per kind of fix
 #: (design gke-labs/kube-agents#5054, "Settings per fix").
-HEALTH_WINDOW = {"no-pdb": timedelta(minutes=5)}
+HEALTH_WINDOW = {
+    "no-pdb": timedelta(minutes=5),
+    "cve-image-bump": timedelta(minutes=5),
+    "oom-memory-bump": timedelta(minutes=5),
+    "computeclass-fallback": timedelta(minutes=2),
+}
 #: However short a kind's window, the workload must stay healthy at least this
 #: long after the GitOps tool reported the fix applied: Argo CD can read synced
 #: and healthy, then a pod fails a minute later.

@@ -99,19 +99,24 @@ class LoadTest(unittest.TestCase):
 
 
 class ShippedRecipesTest(unittest.TestCase):
-    def test_no_pdb_is_the_one_kind_and_reads_as_it_did_when_it_was_hard_coded(self):
-        self.assertEqual(registry.kinds(), frozenset({"no-pdb"}))
-        (recipe,) = registry.recipes()
-        self.assertEqual((recipe.name, recipe.title, recipe.dial_environment),
+    def test_shipped_recipes_load_with_expected_metadata(self):
+        expected_kinds = frozenset({"computeclass-fallback", "cve-image-bump", "no-pdb", "oom-memory-bump"})
+        self.assertEqual(registry.kinds(), expected_kinds)
+        no_pdb = registry.recipe("no-pdb")
+        self.assertEqual((no_pdb.name, no_pdb.title, no_pdb.dial_environment),
                          ("disruption-budget fixes", "Disruption budgets", "dev"))
 
     def test_the_lists_that_used_to_be_hard_coded_read_the_registry(self):
         import automation_rules
         import dial_state
 
-        self.assertEqual(automation_rules.KNOWN_FIX_TYPES, frozenset({"no-pdb"}))
-        self.assertEqual(automation_rules.FIX_TYPE_NAMES, {"no-pdb": "disruption-budget fixes"})
-        self.assertEqual(dial_state.FIX_KINDS, (("no-pdb", "Disruption budgets", "dev"),))
+        expected_kinds = frozenset({"computeclass-fallback", "cve-image-bump", "no-pdb", "oom-memory-bump"})
+        self.assertEqual(automation_rules.KNOWN_FIX_TYPES, expected_kinds)
+        self.assertEqual(automation_rules.FIX_TYPE_NAMES["no-pdb"], "disruption-budget fixes")
+        self.assertEqual(
+            dial_state.FIX_KINDS,
+            tuple((r.kind, r.title, r.dial_environment) for r in registry.recipes()),
+        )
 
 
 class ChecksModuleTest(unittest.TestCase):

@@ -1332,6 +1332,8 @@ COPY agents/platform/scripts/sandbox_exec.py \
      agents/platform/scripts/runbook_lookup.py \
      agents/platform/scripts/cloud_billing_pricing.py \
      agents/platform/scripts/billing_export_queries.py \
+     agents/platform/scripts/vulnerability_audit.py \
+     agents/platform/scripts/deprecated_api_check.py \
      /opt/defaults/scripts/
 # automation_rules.py reads the kinds of fix from the fix-recipe registry, a
 # package with one directory per kind, so it is its own COPY: a directory in the
